@@ -318,60 +318,7 @@ dd {
 }
 
 /* ── Tables ──────────────────────────────────────────────── */
-table {
-  border-collapse: collapse;
-  width: auto !important;
-  max-width: 100%;
-  margin: 24px auto;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  font-size: 0.95rem;
-}
 
-th {
-  background: var(--terracotta);
-  color: #fff;
-  padding: 12px 20px;
-  font-family: var(--font-body);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-align: center;
-  border: none;
-}
-
-td {
-  padding: 10px 20px;
-  border: none;
-  border-bottom: 1px solid var(--blush);
-  color: var(--charcoal);
-  text-align: center;
-  font-weight: 300;
-}
-
-tr:last-child td {
-  border-bottom: none;
-}
-
-tr:nth-child(even) td {
-  background: rgba(240,217,200,0.2);
-}
-
-tr:hover td {
-  background: rgba(196,98,45,0.06);
-  transition: background 0.2s;
-}
-
-/* ── Divs with inline background ────────────────────────────*/
-div[style*="background-color: lightblue"],
-div[style*="background-color:lightblue"] {
-  background: linear-gradient(135deg, var(--blush) 0%, #e8f5e9 100%) !important;
-  border-radius: var(--radius);
-  padding: 24px 28px !important;
-  margin: 24px 0;
-  box-shadow: var(--shadow);
-  border-left: 4px solid var(--sage);
-}
 
 /* Contact form container */
 div[style*="background-color: rgb(240, 235, 176)"],

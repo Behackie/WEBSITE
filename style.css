@@ -1,0 +1,538 @@
+/* ============================================================
+   style.css — Behackie's Website
+   Theme: "Ink & Bloom" — warm editorial, creative & expressive
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap');
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  --cream:     #faf6f0;
+  --warm-white:#fffdf9;
+  --ink:       #1a1208;
+  --charcoal:  #3d3529;
+  --terracotta:#c4622d;
+  --rust:      #a8441e;
+  --sage:      #7a9e7e;
+  --gold:      #c9933a;
+  --blush:     #f0d9c8;
+  --muted:     #8a7d6e;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(26,18,8,0.10);
+  --shadow-lg: 0 8px 40px rgba(26,18,8,0.16);
+}
+
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+
+  /* subtle grain texture via SVG */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #fdf8f2 0%, #faf4ec 100%);
+}
+
+/* ── Page-load fade in ───────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body > * {
+  animation: fadeUp 0.6s ease both;
+}
+body > *:nth-child(2) { animation-delay: 0.05s; }
+body > *:nth-child(3) { animation-delay: 0.10s; }
+body > *:nth-child(4) { animation-delay: 0.15s; }
+body > *:nth-child(5) { animation-delay: 0.20s; }
+
+/* ── Navigation ──────────────────────────────────────────── */
+nav {
+  display: flex;
+  gap: 8px;
+  padding: 24px 0 20px;
+  border-bottom: none;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  transition: all 0.25s ease;
+  background: transparent;
+}
+
+nav a:hover {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+  background: rgba(196,98,45,0.06);
+}
+
+/* ── Horizontal Rule ─────────────────────────────────────── */
+hr {
+  border: none;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--blush), var(--terracotta) 40%, var(--blush));
+  margin: 8px 0 32px;
+  opacity: 0.5;
+}
+
+/* ── Headings ────────────────────────────────────────────── */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 40px 0 16px;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--terracotta);
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--charcoal);
+  margin: 28px 0 10px;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin: 32px 0 12px;
+}
+
+h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin: 20px 0 8px;
+}
+
+h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 12px 0 8px;
+  line-height: 1.7;
+}
+
+/* ── Paragraphs ──────────────────────────────────────────── */
+p {
+  margin-bottom: 18px;
+  color: var(--charcoal);
+  font-weight: 300;
+  max-width: 72ch;
+}
+
+/* ── Links ───────────────────────────────────────────────── */
+a {
+  color: var(--terracotta);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196,98,45,0.3);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+a:hover {
+  color: var(--rust);
+  border-color: var(--rust);
+}
+
+/* ── Story section styling ───────────────────────────────── */
+/* Wrap story paragraphs in nice pull-quote style */
+.story-section p,
+p:nth-of-type(n+2):not(nav p) {
+  font-size: 1.02rem;
+}
+
+/* First paragraph gets a drop-cap feel */
+p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.8;
+  margin: 6px 10px 0 0;
+  color: var(--terracotta);
+}
+
+/* ── Images ──────────────────────────────────────────────── */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: block;
+  margin: 16px 0 4px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.02) rotate(-0.5deg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Audio & Video ───────────────────────────────────────── */
+audio {
+  width: 100%;
+  max-width: 500px;
+  margin: 16px 0;
+  border-radius: 100px;
+  accent-color: var(--terracotta);
+}
+
+video {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  display: block;
+  margin: 12px 0;
+}
+
+/* ── Text formatting ─────────────────────────────────────── */
+b, strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+i, em {
+  font-style: italic;
+  color: var(--charcoal);
+}
+
+mark {
+  background: linear-gradient(120deg, rgba(201,147,58,0.25) 0%, rgba(201,147,58,0.15) 100%);
+  color: var(--ink);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+small {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+ins {
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 3px;
+  color: inherit;
+}
+
+/* ── Lists ───────────────────────────────────────────────── */
+ul, ol {
+  padding-left: 24px;
+  margin: 12px 0 20px;
+}
+
+li {
+  margin-bottom: 8px;
+  color: var(--charcoal);
+  font-weight: 300;
+}
+
+ul li::marker {
+  color: var(--terracotta);
+}
+
+ol li::marker {
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+/* Nested lists */
+ul ul, ol ol, ul ol, ol ul {
+  margin: 6px 0 4px;
+}
+
+/* ── Description List ────────────────────────────────────── */
+dl {
+  margin: 20px 0;
+}
+
+dt {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--terracotta);
+  margin-top: 18px;
+}
+
+dd {
+  margin-left: 20px;
+  color: var(--charcoal);
+  font-weight: 300;
+  border-left: 3px solid var(--blush);
+  padding-left: 14px;
+  margin-top: 4px;
+}
+
+/* ── Tables ──────────────────────────────────────────────── */
+table {
+  border-collapse: collapse;
+  width: auto !important;
+  max-width: 100%;
+  margin: 24px auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+}
+
+th {
+  background: var(--terracotta);
+  color: #fff;
+  padding: 12px 20px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-align: center;
+  border: none;
+}
+
+td {
+  padding: 10px 20px;
+  border: none;
+  border-bottom: 1px solid var(--blush);
+  color: var(--charcoal);
+  text-align: center;
+  font-weight: 300;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) td {
+  background: rgba(240,217,200,0.2);
+}
+
+tr:hover td {
+  background: rgba(196,98,45,0.06);
+  transition: background 0.2s;
+}
+
+/* ── Divs with inline background ────────────────────────────*/
+div[style*="background-color: lightblue"],
+div[style*="background-color:lightblue"] {
+  background: linear-gradient(135deg, var(--blush) 0%, #e8f5e9 100%) !important;
+  border-radius: var(--radius);
+  padding: 24px 28px !important;
+  margin: 24px 0;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--sage);
+}
+
+/* Contact form container */
+div[style*="background-color: rgb(240, 235, 176)"],
+div[style*="background-color:rgb(240, 235, 176)"] {
+  background: var(--warm-white) !important;
+  border-radius: var(--radius) !important;
+  padding: 36px !important;
+  margin: 40px 0;
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--terracotta);
+}
+
+/* ── Form Elements ───────────────────────────────────────── */
+form {
+  margin-top: 8px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+  margin-top: 16px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  max-width: 380px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--blush);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  font-weight: 300;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(196,98,45,0.12);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--terracotta);
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+/* Override the inline style on input */
+input {
+  width: 100% !important;
+  max-width: 380px !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+button,
+button[type="submit"],
+button[type="reset"] {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 12px 28px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
+  margin-right: 10px;
+  margin-top: 16px;
+}
+
+button[type="submit"],
+button:not([type]) {
+  background: var(--terracotta) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(196,98,45,0.3);
+}
+
+button[type="reset"] {
+  background: transparent !important;
+  color: var(--muted) !important;
+  border: 1.5px solid var(--blush) !important;
+  box-shadow: none;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(196,98,45,0.35) !important;
+}
+
+button[type="reset"]:hover {
+  border-color: var(--terracotta) !important;
+  color: var(--terracotta) !important;
+}
+
+/* ── Inline spans ────────────────────────────────────────── */
+span[style*="color: green"] {
+  color: var(--sage) !important;
+  font-weight: 500;
+}
+
+span[style*="color: purple"] {
+  color: var(--terracotta) !important;
+  font-weight: 500;
+}
+
+span[style*="font-weight: bold"] {
+  color: var(--ink);
+}
+
+/* ── iFrame ──────────────────────────────────────────────── */
+iframe {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  display: block;
+  margin: 20px auto;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  body {
+    padding: 0 16px 60px;
+    font-size: 16px;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.4rem; }
+
+  nav {
+    gap: 6px;
+  }
+
+  nav a {
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 8px 12px;
+  }
+}
